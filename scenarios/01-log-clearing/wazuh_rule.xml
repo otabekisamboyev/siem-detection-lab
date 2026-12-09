@@ -1,0 +1,9 @@
+<group name="custom_detections,log_tampering,">
+  <rule id="100003" level="12">
+    <if_sid>63103</if_sid>
+    <description>Custom: Security audit log cleared (anti-forensics) - T1070.001</description>
+    <mitre>
+      <id>T1070.001</id>
+    </mitre>
+  </rule>
+</group>

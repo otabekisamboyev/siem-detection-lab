@@ -102,3 +102,30 @@ Key pivot points for real incident:
     0xC000006A = username valid, wrong password (spraying phase)
 - If source IP is remote: block at firewall, check lateral movement
   via EID 4648 (explicit credential use) and EID 4624 (success)
+
+## Debugging: duplicate rule ID silently dropped the rule
+
+During validation, the manager logged:
+
+```
+wazuh-analysisd: WARNING: (7612): Rule ID '100001' is duplicated.
+Only the first occurrence will be considered.
+```
+
+A stock sample rule and this custom rule both used ID `100001`. Wazuh loads the
+first occurrence and silently drops the rest, so the custom correlation rule was
+never active — the level 10 alerts seen in the dashboard came from the stock rule
+`60204`, not this one.
+
+Found it with:
+
+```
+sudo grep -rn 'id="100001"' /var/ossec/etc/rules/
+```
+
+Fix: reassign the custom rule to an unused ID (`100002`) and confirm with a live
+test that `rule.id: 100002` appears after a brute-force simulation.
+
+**Lesson:** a duplicate rule ID is only a warning, not an error. The rule simply
+doesn't exist, and nothing fails loudly. Always verify a detection by the
+`rule.id` on a live alert, never by assuming the XML loaded.
