@@ -1,0 +1,29 @@
+<group name="custom_detections,execution,">
+
+  <!-- Rule 100008 — encoded command on the command line.
+       REQUIRES Sysmon command-line capture. Inactive on current config
+       (Event 1 has no commandLine field). Enable only after confirming
+       commandLine is logged. -->
+  <rule id="100008" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\(powershell|pwsh)\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\s-e(nc?(odedcommand)?)?\s+[A-Za-z0-9+/=]{10,}</field>
+    <description>Custom: Encoded PowerShell command execution (T1059.001)</description>
+    <mitre>
+      <id>T1059.001</id>
+    </mitre>
+  </rule>
+
+  <!-- Rule 100009 — obfuscation indicators in decoded script block (4104).
+       ACTIVE. This is the working detection. -->
+  <rule id="100009" level="12">
+    <if_group>powershell</if_group>
+    <field name="win.system.eventID">^4104$</field>
+    <field name="win.eventdata.scriptBlockText" type="pcre2">(?i)FromBase64String|Invoke-Expression|IEX |DownloadString|DownloadFile|GzipStream|DeflateStream</field>
+    <description>Custom: Obfuscated PowerShell script block (T1059.001)</description>
+    <mitre>
+      <id>T1059.001</id>
+    </mitre>
+  </rule>
+
+</group>

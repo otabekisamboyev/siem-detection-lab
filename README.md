@@ -14,8 +14,8 @@ scenarios using Wazuh SIEM + Sysmon on a Windows 10 endpoint.
 | 1 | Audit Log Clearing | EID 1102 | T1070 | ✅ Done |
 | 2 | Brute Force | EID 4625 | T1110 | ✅ Done |
 | 3 | Scheduled Task Persistence | EID 4698 | T1053.005 | ✅ Done |
-| 4 | Encoded PowerShell | Sysmon EID 1 | T1059.001 | ⏳ Pending |
-| 5 | LSASS Dump | Sysmon EID 10 | T1003.001 | ⏳ Pending |
+| 4 | Encoded PowerShell | Sysmon EID 1 | T1059.001 | ✅ Done |
+| 5 | LSASS Dump | Sysmon EID 10 | T1003.001 | ✅ Done |
 
 ## About
 Built as part of a self-directed SOC analyst training roadmap.
